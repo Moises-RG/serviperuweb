@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiPerú - Directorio de Técnicos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top border-bottom border-warning">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-warning" href="index.html">
+                <i class="bi bi-tools me-2"></i>ServiPerú
+            </a>
+            <button class="navbar-toggler border-warning" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-semibold gap-2 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link text-white" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="tecnicos.html">Técnicos</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="tarifas.html">Tarifas</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-warning fw-bold text-dark px-3" href="solicitud.html">Solicitar Servicio</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL: CATÁLOGO DE ESPECIALISTAS -->
+    <main class="container my-5 flex-grow-1">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Especialistas Verificados</h2>
+            <div class="mx-auto bg-warning" style="height: 3px; width: 60px;"></div>
+            <p class="text-muted mt-2">Contacta al profesional calificado más cercano a tu ubicación.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-sm-12 col-md-4">
+                <div class="card h-100 p-4 rounded-4 bg-white shadow-sm sp-card text-center">
+                    <div class="card-body d-flex flex-column align-items-center">
+                        <i class="bi bi-person-circle display-4 text-secondary mb-3"></i>
+                        <h4 class="card-title fw-bold">Juan Carlos Pérez</h4>
+                        <span class="badge bg-warning text-dark mb-2">Gasfitería & Plomería</span>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-danger"></i> Los Olivos, SMP, Comas</p>
+                        <p class="text-warning fw-bold mb-3"><i class="bi bi-star-fill"></i> 4.9 / 5.0 (42 reseñas)</p>
+                        <a href="solicitud.html" class="btn btn-dark w-100 rounded-pill mt-auto fw-bold">Contratar Técnico</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-4">
+                <div class="card h-100 p-4 rounded-4 bg-white shadow-sm sp-card text-center">
+                    <div class="card-body d-flex flex-column align-items-center">
+                        <i class="bi bi-person-circle display-4 text-secondary mb-3"></i>
+                        <h4 class="card-title fw-bold">Roberto Mendoza</h4>
+                        <span class="badge bg-warning text-dark mb-2">Albañilería & Enchapados</span>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-danger"></i> Surco, Miraflores, San Borja</p>
+                        <p class="text-warning fw-bold mb-3"><i class="bi bi-star-fill"></i> 4.8 / 5.0 (28 reseñas)</p>
+                        <a href="solicitud.html" class="btn btn-dark w-100 rounded-pill mt-auto fw-bold">Contratar Técnico</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-4">
+                <div class="card h-100 p-4 rounded-4 bg-white shadow-sm sp-card text-center">
+                    <div class="card-body d-flex flex-column align-items-center">
+                        <i class="bi bi-person-circle display-4 text-secondary mb-3"></i>
+                        <h4 class="card-title fw-bold">Miguel Ángel Prado</h4>
+                        <span class="badge bg-warning text-dark mb-2">Electricidad Residencial</span>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-danger"></i> San Miguel, Pueblo Libre, Ate</p>
+                        <p class="text-warning fw-bold mb-3"><i class="bi bi-star-fill"></i> 4.7 / 5.0 (35 reseñas)</p>
+                        <a href="solicitud.html" class="btn btn-dark w-100 rounded-pill mt-auto fw-bold">Contratar Técnico</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-dark text-white pt-5 pb-3 border-top border-warning border-opacity-50 mt-auto">
+        <div class="container">
+            <div class="row g-4 pb-4">
+              
+                <div class="col-12 col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-tools text-warning fs-3 me-2"></i>
+                        <span class="fs-4 fw-bold text-warning">ServiPerú</span>
+                    </div>
+                    <p class="text-secondary small pe-lg-4">
+                        Plataforma líder en Lima para la conexión segura y transparente con especialistas en gasfitería, electricidad y albañilería.
+                    </p>
+                    
+                    <h6 class="text-white fw-bold mt-4 mb-2 small text-uppercase text-warning">Síguenos en redes</h6>
+                    <div class="d-flex gap-3 fs-4">
+                        <a href="https://facebook.com" target="_blank" class="text-secondary hover-gold text-decoration-none"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="text-secondary hover-gold text-decoration-none"><i class="bi bi-instagram"></i></a>
+                        <a href="https://wa.me/51999999999" target="_blank" class="text-secondary hover-gold text-decoration-none"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="text-secondary hover-gold text-decoration-none"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h6 class="text-white fw-bold mb-3 border-bottom border-warning border-2 pb-2 d-inline-block">Navegación</h6>
+                    <ul class="list-unstyled text-secondary small lh-lg mb-4">
+                        <li><a href="index.html" class="text-secondary text-decoration-none hover-gold"><i class="bi bi-chevron-right text-warning me-1"></i> Inicio</a></li>
+                        <li><a href="tecnicos.html" class="text-secondary text-decoration-none hover-gold"><i class="bi bi-chevron-right text-warning me-1"></i> Directorio de Técnicos</a></li>
+                        <li><a href="tarifas.html" class="text-secondary text-decoration-none hover-gold"><i class="bi bi-chevron-right text-warning me-1"></i> Tarifas Referenciales</a></li>
+                        <li><a href="solicitud.html" class="text-secondary text-decoration-none hover-gold"><i class="bi bi-chevron-right text-warning me-1"></i> Registrar Solicitud</a></li>
+                    </ul>
+
+                    <h6 class="text-white fw-bold mb-2 small text-uppercase text-warning">Contacto Directo</h6>
+                    <p class="text-secondary small mb-1"><i class="bi bi-envelope-fill text-warning me-2"></i>contacto@serviperu.pe</p>
+                    <p class="text-secondary small mb-0"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Lima Metropolitana, Perú</p>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-5">
+                    <div class="bg-secondary bg-opacity-10 p-4 rounded-4 border border-secondary border-opacity-50">
+                        <h5 class="text-warning fw-bold mb-1"><i class="bi bi-chat-left-dots-fill me-2"></i>Contáctanos</h5>
+                        <p class="text-secondary small mb-3">Envíanos tus dudas o consultas y te responderemos a la brevedad.</p>
+
+                        <form id="formContactoFooter">
+                            <div class="row g-2">
+                                <div class="col-12 col-md-6">
+                                    <label for="contactoNombre" class="form-label text-secondary small mb-1">Nombre:</label>
+                                    <input type="text" id="contactoNombre" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="contactoCorreo" class="form-label text-secondary small mb-1">Correo:</label>
+                                    <input type="email" id="contactoCorreo" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="ejemplo@correo.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactoMensaje" class="form-label text-secondary small mb-1">Mensaje o Consulta:</label>
+                                    <textarea id="contactoMensaje" rows="2" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Escribe tu consulta aquí..." required></textarea>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button type="submit" class="btn btn-warning btn-sm w-100 fw-bold text-dark rounded-pill shadow-sm">
+                                        <i class="bi bi-send-fill me-1"></i> Enviar Mensaje
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row pt-3 border-top border-secondary border-opacity-25 align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <small class="text-secondary">&copy; 2026 <strong class="text-warning">ServiPerú</strong> - Todos los derechos reservados.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

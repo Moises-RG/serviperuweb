@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Iniciar sesión')}"></head>
+<body class="bg-light d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container my-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                <h1 class="h3 fw-bold text-center mb-4">Iniciar sesión</h1>
+                <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                    Usuario o contraseña incorrectos.
+                </div>
+                <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                    Cerraste sesión correctamente.
+                </div>
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Usuario</label>
+                        <input id="username" name="username" type="text" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-semibold">Contraseña</label>
+                        <input id="password" name="password" type="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning fw-bold w-100">Ingresar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

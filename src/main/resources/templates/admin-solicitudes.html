@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Gestión de Solicitudes')}"></head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <nav th:replace="~{fragments :: nav}"></nav>
+    <header class="bg-dark text-white py-4 border-bottom border-warning">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-warning text-dark fs-6 mb-2">Módulo Administrativo</span>
+                <h1 class="h2 fw-bold mb-0">Panel de Gestión de Solicitudes</h1>
+            </div>
+            <div>
+                <a th:href="@{/solicitud}" class="btn btn-outline-warning btn-sm fw-bold">
+                    <i class="bi bi-plus-circle me-1"></i> Nueva Solicitud
+                </a>
+            </div>
+        </div>
+    </header>
+
+ 
+    <main class="container my-5 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h4 fw-bold text-dark mb-0">
+                <i class="bi bi-list-task text-warning me-2"></i>Solicitudes Registradas
+            </h2>
+            <span class="badge bg-dark text-warning fs-6 px-3 py-2 border border-warning" 
+                  th:text="${#lists.size(solicitudes)} + ' solicitudes totales'">0 solicitudes</span>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-dark text-white border-bottom border-warning">
+                            <tr>
+                                <th class="py-3 px-3">ID</th>
+                                <th class="py-3">Fecha</th>
+                                <th class="py-3">Solicitante</th>
+                                <th class="py-3">Distrito</th>
+                                <th class="py-3">Especialidad</th>
+                                <th class="py-3">Descripción</th>
+                                <th class="py-3">Estado</th>
+                                <th class="py-3 text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="sol : ${solicitudes}">
+                                <td th:text="${sol.id}" class="fw-bold px-3">1</td>
+                                <td th:text="${sol.fecha}">2026-10-25</td>
+                                <td th:text="${sol.remitente}" class="fw-semibold">Juan Pérez</td>
+                                <td th:text="${sol.distrito}">Miraflores</td>
+                                <td>
+                                    <span class="badge bg-dark text-warning border border-warning" th:text="${sol.tipoServicio}">Gasfitería</span>
+                                </td>
+                                <td th:text="${sol.asunto}" class="text-muted small">Descripción del problema...</td>
+                                <td>
+                                    <span th:if="${sol.estado == 'PENDIENTE'}" class="badge bg-warning text-dark fw-bold">PENDIENTE</span>
+                                    <span th:if="${sol.estado == 'EN_PROCESO'}" class="badge bg-info text-dark fw-bold">EN PROCESO</span>
+                                    <span th:if="${sol.estado == 'ATENDIDO'}" class="badge bg-success fw-bold">ATENDIDO</span>
+                                </td>
+                                <td class="text-center px-3">
+                                    <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <!-- UPDATE: Cambiar estado -->
+                                        <form th:action="@{/admin/solicitudes/actualizar-estado}" method="post" class="m-0">
+                                            <input type="hidden" name="id" th:value="${sol.id}" />
+                                            <select name="estado" class="form-select form-select-sm border-secondary" onchange="this.form.submit()">
+                                                <option value="" disabled selected>Cambiar...</option>
+                                                <option value="PENDIENTE">PENDIENTE</option>
+                                                <option value="EN_PROCESO">EN PROCESO</option>
+                                                <option value="ATENDIDO">ATENDIDO</option>
+                                            </select>
+                                        </form>
+
+                                        <!-- DELETE: Eliminar registro -->
+                                        <form th:action="@{/admin/solicitudes/eliminar/{id}(id=${sol.id})}"
+                                              method="post" class="m-0"
+                                              onsubmit="return confirm('¿Deseas eliminar esta solicitud?');">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm" title="Eliminar solicitud">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(solicitudes)}">
+                                <td colspan="8" class="text-center py-5 text-muted">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                                    No hay solicitudes registradas en la base de datos MySQL.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página reutilizado del proyecto -->
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+
+</body>
+</html>
